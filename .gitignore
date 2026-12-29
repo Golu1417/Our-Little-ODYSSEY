@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.backup_pre_ultimate/
+.backup_pre_atlas/
+*.log
+.DS_Store

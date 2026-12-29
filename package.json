@@ -1,0 +1,20 @@
+{
+  "name": "our-little-odyssey",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Our Little ODYSSEY — An interactive 3D romantic memory game",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}
