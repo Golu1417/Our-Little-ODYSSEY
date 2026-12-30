@@ -57,6 +57,7 @@ export interface WorldMeta {
 
 export interface MemoryItem {
   id: string;
+  displayOrder?: number;
   worldId: WorldId;
   photoFile: string;
   photoUrl: string;

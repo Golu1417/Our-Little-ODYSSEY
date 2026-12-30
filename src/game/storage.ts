@@ -118,7 +118,9 @@ export function getMergedMemories(save: SaveState): MemoryItem[] {
     ...m,
     ...(save.customMemories[m.id] ?? {}),
   }));
-  return [...base, ...custom];
+  return [...base, ...custom].sort(
+    (a, b) => (a.displayOrder ?? 9999) - (b.displayOrder ?? 9999),
+  );
 }
 
 export function getMergedNotes(save: SaveState): NoteItem[] {

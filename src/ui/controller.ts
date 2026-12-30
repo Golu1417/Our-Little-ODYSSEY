@@ -644,7 +644,9 @@ export class GameApp {
   }
 
   private openGalleryModal(tab: 'grid' | 'timeline' = 'grid'): void {
-    const all = this.activeMemoriesCache;
+    const all = [...this.activeMemoriesCache].sort(
+      (a, b) => (a.displayOrder ?? 9999) - (b.displayOrder ?? 9999),
+    );
     qs('#gallery-count').textContent = `${this.save.discoveredMemories.length} / ${all.length}`;
     document.querySelectorAll('.gallery-tab').forEach((t) => {
       t.classList.toggle('active', (t as HTMLElement).dataset.gtab === tab);

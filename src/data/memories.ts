@@ -151,6 +151,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   // CHAPTER 1 — 11 March — THE DAY WE MET (4 photos)
   {
     id: 'mem-01',
+    displayOrder: 1,
     worldId: 'beginning',
     photoFile: 'photo-03.jpeg',
     photoUrl: './photos/photo-03.jpeg',
@@ -163,10 +164,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-02',
+    displayOrder: 2,
     worldId: 'beginning',
-    photoFile: 'stone-steps-hug.jpeg',
-    photoUrl: './photos/stone-steps-hug.jpeg',
-    aspect: 0.75,
+    photoFile: 'photo-16.jpeg',
+    photoUrl: './photos/photo-16.jpeg',
+    aspect: 1.333,
     title: 'First Light Together',
     date: '2026-03-14',
     location: 'Early Days',
@@ -175,9 +177,10 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-03',
+    displayOrder: 3,
     worldId: 'beginning',
-    photoFile: 'heart-filter-selfie.jpeg',
-    photoUrl: './photos/heart-filter-selfie.jpeg',
+    photoFile: 'photo-10.jpeg',
+    photoUrl: './photos/photo-10.jpeg',
     aspect: 0.562,
     title: 'Soft Beginnings',
     date: '2026-03-22',
@@ -187,6 +190,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-04',
+    displayOrder: 4,
     worldId: 'beginning',
     photoFile: 'photo-11.jpeg',
     photoUrl: './photos/photo-11.jpeg',
@@ -201,6 +205,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   // CHAPTER 2 — 8 April — THE FIRST TOUCH (Memory Garden, 4 photos)
   {
     id: 'mem-05',
+    displayOrder: 5,
     worldId: 'universe',
     photoFile: 'photo-05.jpeg',
     photoUrl: './photos/photo-05.jpeg',
@@ -213,9 +218,10 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-06',
+    displayOrder: 6,
     worldId: 'universe',
-    photoFile: 'photo-02.jpeg',
-    photoUrl: './photos/photo-02.jpeg',
+    photoFile: 'photo-13.jpeg',
+    photoUrl: './photos/photo-13.jpeg',
     aspect: 0.75,
     title: 'Between the Laughs',
     date: '2026-04-18',
@@ -225,6 +231,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-07',
+    displayOrder: 7,
     worldId: 'universe',
     photoFile: 'photo-09.jpeg',
     photoUrl: './photos/photo-09.jpeg',
@@ -237,6 +244,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-08',
+    displayOrder: 8,
     worldId: 'universe',
     photoFile: 'chai-biskoot-friends.jpeg',
     photoUrl: './photos/chai-biskoot-friends.jpeg',
@@ -251,6 +259,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   // CHAPTER 3 — 14 July — OUR FIRST KISS (Sunset Love Point, 4 photos)
   {
     id: 'mem-09',
+    displayOrder: 9,
     worldId: 'sunset_point',
     photoFile: 'office-kiss.jpeg',
     photoUrl: './photos/office-kiss.jpeg',
@@ -263,6 +272,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-10',
+    displayOrder: 10,
     worldId: 'sunset_point',
     photoFile: 'office-cheek-kiss.jpeg',
     photoUrl: './photos/office-cheek-kiss.jpeg',
@@ -275,10 +285,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-11',
+    displayOrder: 11,
     worldId: 'sunset_point',
-    photoFile: 'photo-06.jpeg',
-    photoUrl: './photos/photo-06.jpeg',
-    aspect: 0.562,
+    photoFile: 'photo-20.jpeg',
+    photoUrl: './photos/photo-20.jpeg',
+    aspect: 0.45,
     title: 'Held in Warmth',
     date: '2026-07-21',
     location: 'Add our place',
@@ -287,6 +298,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-12',
+    displayOrder: 12,
     worldId: 'sunset_point',
     photoFile: 'photo-12.jpeg',
     photoUrl: './photos/photo-12.jpeg',
@@ -301,10 +313,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   // CHAPTER 4 — 2 August — OUR FIRST TRIP TO LAVASA (5 photos!)
   {
     id: 'mem-13',
+    displayOrder: 13,
     worldId: 'lavasa',
-    photoFile: 'photo-04.jpeg',
-    photoUrl: './photos/photo-04.jpeg',
-    aspect: 0.562,
+    photoFile: 'photo-02.jpeg',
+    photoUrl: './photos/photo-02.jpeg',
+    aspect: 0.75,
     title: 'Lavasa Lakeside View',
     date: '2026-08-02',
     location: '2 August • Lavasa',
@@ -313,10 +326,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-14',
+    displayOrder: 14,
     worldId: 'lavasa',
-    photoFile: 'photo-13.jpeg',
-    photoUrl: './photos/photo-13.jpeg',
-    aspect: 0.75,
+    photoFile: 'lavasa-rainy-street.jpeg',
+    photoUrl: './photos/lavasa-rainy-street.jpeg',
+    aspect: 0.562,
     title: 'Along the Winding Road',
     date: '2026-08-02',
     location: 'Lavasa Trip',
@@ -325,10 +339,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-15',
+    displayOrder: 15,
     worldId: 'lavasa',
-    photoFile: 'photo-15.jpeg',
-    photoUrl: './photos/photo-15.jpeg',
-    aspect: 0.75,
+    photoFile: 'photo-01.jpeg',
+    photoUrl: './photos/photo-01.jpeg',
+    aspect: 1.333,
     title: 'Pastel Hills & Breeze',
     date: '2026-08-02',
     location: 'Lavasa Trip',
@@ -337,10 +352,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-16',
+    displayOrder: 16,
     worldId: 'lavasa',
-    photoFile: 'photo-16.jpeg',
-    photoUrl: './photos/photo-16.jpeg',
-    aspect: 1.333,
+    photoFile: 'photo-04.jpeg',
+    photoUrl: './photos/photo-04.jpeg',
+    aspect: 0.562,
     title: 'By the Water Together',
     date: '2026-08-02',
     location: 'Lavasa Lake',
@@ -349,10 +365,11 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-17',
+    displayOrder: 17,
     worldId: 'lavasa',
-    photoFile: 'photo-14.jpeg',
-    photoUrl: './photos/photo-14.jpeg',
-    aspect: 0.75,
+    photoFile: 'photo-06.jpeg',
+    photoUrl: './photos/photo-06.jpeg',
+    aspect: 0.562,
     title: 'Trip Keepsake',
     date: '2026-08-03',
     location: 'Lavasa Trip',
@@ -363,6 +380,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   // SECRET FINAL DESTINATION — FOREVER (3 photos!)
   {
     id: 'mem-18',
+    displayOrder: 18,
     worldId: 'forever',
     photoFile: 'photo-08.jpeg',
     photoUrl: './photos/photo-08.jpeg',
@@ -375,6 +393,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-19',
+    displayOrder: 19,
     worldId: 'forever',
     photoFile: 'chhath-pooja.jpeg',
     photoUrl: './photos/chhath-pooja.jpeg',
@@ -387,6 +406,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-20',
+    displayOrder: 20,
     worldId: 'forever',
     photoFile: 'photo-19.jpeg',
     photoUrl: './photos/photo-19.jpeg',
@@ -402,6 +422,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   // Included inside OUR MEMORIES gallery with editable dates, locations & notes (zero invented events).
   {
     id: 'mem-21',
+    displayOrder: 21,
     worldId: 'memories_world',
     photoFile: 'photo-01.jpeg',
     photoUrl: './photos/photo-01.jpeg',
@@ -414,6 +435,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-22',
+    displayOrder: 22,
     worldId: 'memories_world',
     photoFile: 'photo-07.jpeg',
     photoUrl: './photos/photo-07.jpeg',
@@ -426,6 +448,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-23',
+    displayOrder: 23,
     worldId: 'memories_world',
     photoFile: 'photo-10.jpeg',
     photoUrl: './photos/photo-10.jpeg',
@@ -438,6 +461,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-24',
+    displayOrder: 24,
     worldId: 'memories_world',
     photoFile: 'photo-17.jpeg',
     photoUrl: './photos/photo-17.jpeg',
@@ -450,6 +474,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-25',
+    displayOrder: 25,
     worldId: 'memories_world',
     photoFile: 'photo-18.jpeg',
     photoUrl: './photos/photo-18.jpeg',
@@ -462,6 +487,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-26',
+    displayOrder: 26,
     worldId: 'memories_world',
     photoFile: 'photo-20.jpeg',
     photoUrl: './photos/photo-20.jpeg',
@@ -474,6 +500,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-27',
+    displayOrder: 27,
     worldId: 'memories_world',
     photoFile: 'cafe-smiling-selfie.jpeg',
     photoUrl: './photos/cafe-smiling-selfie.jpeg',
@@ -486,6 +513,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-28',
+    displayOrder: 28,
     worldId: 'memories_world',
     photoFile: 'hilltop-wildflowers.jpeg',
     photoUrl: './photos/hilltop-wildflowers.jpeg',
@@ -498,6 +526,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-29',
+    displayOrder: 29,
     worldId: 'memories_world',
     photoFile: 'lakeside-friends-group.jpeg',
     photoUrl: './photos/lakeside-friends-group.jpeg',
@@ -510,6 +539,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-30',
+    displayOrder: 30,
     worldId: 'memories_world',
     photoFile: 'lavasa-rainy-street.jpeg',
     photoUrl: './photos/lavasa-rainy-street.jpeg',
@@ -522,6 +552,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-31',
+    displayOrder: 31,
     worldId: 'memories_world',
     photoFile: 'marigold-garland-portrait.jpeg',
     photoUrl: './photos/marigold-garland-portrait.jpeg',
@@ -534,6 +565,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-32',
+    displayOrder: 32,
     worldId: 'memories_world',
     photoFile: 'monsoon-hills-view.jpeg',
     photoUrl: './photos/monsoon-hills-view.jpeg',
@@ -546,6 +578,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-33',
+    displayOrder: 33,
     worldId: 'memories_world',
     photoFile: 'night-bougainvillea.jpeg',
     photoUrl: './photos/night-bougainvillea.jpeg',
@@ -558,6 +591,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-34',
+    displayOrder: 34,
     worldId: 'memories_world',
     photoFile: 'night-flower-bouquet.jpeg',
     photoUrl: './photos/night-flower-bouquet.jpeg',
@@ -570,6 +604,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-35',
+    displayOrder: 35,
     worldId: 'memories_world',
     photoFile: 'office-cozy-selfie.jpeg',
     photoUrl: './photos/office-cozy-selfie.jpeg',
@@ -582,6 +617,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-36',
+    displayOrder: 36,
     worldId: 'memories_world',
     photoFile: 'peacock-flower.jpeg',
     photoUrl: './photos/peacock-flower.jpeg',
@@ -594,6 +630,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-37',
+    displayOrder: 37,
     worldId: 'memories_world',
     photoFile: 'periwinkle-blooms.jpeg',
     photoUrl: './photos/periwinkle-blooms.jpeg',
@@ -606,6 +643,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-38',
+    displayOrder: 38,
     worldId: 'memories_world',
     photoFile: 'pink-powderpuff-flower.jpeg',
     photoUrl: './photos/pink-powderpuff-flower.jpeg',
@@ -618,6 +656,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-39',
+    displayOrder: 39,
     worldId: 'memories_world',
     photoFile: 'rose-daisy-bouquet.jpeg',
     photoUrl: './photos/rose-daisy-bouquet.jpeg',
@@ -630,6 +669,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-40',
+    displayOrder: 40,
     worldId: 'memories_world',
     photoFile: 'voucher-free-hug.jpeg',
     photoUrl: './photos/voucher-free-hug.jpeg',
@@ -642,6 +682,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-41',
+    displayOrder: 41,
     worldId: 'memories_world',
     photoFile: 'voucher-long-call-night.jpeg',
     photoUrl: './photos/voucher-long-call-night.jpeg',
@@ -654,6 +695,7 @@ export const DEFAULT_MEMORIES: MemoryItem[] = [
   },
   {
     id: 'mem-42',
+    displayOrder: 42,
     worldId: 'memories_world',
     photoFile: 'white-pink-blossom.jpeg',
     photoUrl: './photos/white-pink-blossom.jpeg',
