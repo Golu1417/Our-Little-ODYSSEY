@@ -108,6 +108,40 @@ export function persistSave(save: SaveState): void {
   }
 }
 
+// Strict read-only guard: all built-in saved memories are permanently locked against edit, replacement, or deletion.
+const LOCKED_MEMORY_IDS: ReadonlySet<string> = new Set(DEFAULT_MEMORIES.map((m) => m.id));
+
+export function isMemoryReadOnly(memoryId: string, save: SaveState): boolean {
+  return LOCKED_MEMORY_IDS.has(memoryId) || (save.addedMemories ?? []).some((m) => m.id === memoryId);
+}
+
+// Photo Studio exclusive append-only write path: never modifies, replaces, deletes, or duplicates existing records.
+export function appendNewMemory(
+  save: SaveState,
+  entry: Omit<MemoryItem, 'displayOrder' | 'isCustom' | 'hasCustomPhoto'>,
+): MemoryItem | null {
+  if (isMemoryReadOnly(entry.id, save)) return null;
+  const dup = (save.addedMemories ?? []).some(
+    (m) =>
+      m.photoFile === entry.photoFile &&
+      m.title.trim().toLowerCase() === entry.title.trim().toLowerCase() &&
+      m.date === entry.date,
+  );
+  if (dup) return null;
+
+  const allExisting = getMergedMemories(save);
+  const maxOrder = allExisting.reduce((acc, m) => Math.max(acc, m.displayOrder ?? 0), allExisting.length);
+  const created: MemoryItem = {
+    ...entry,
+    displayOrder: maxOrder + 1,
+    isCustom: true,
+    hasCustomPhoto: true,
+  };
+  save.addedMemories = [...(save.addedMemories ?? []), created];
+  persistSave(save);
+  return created;
+}
+
 export function getMergedMemories(save: SaveState): MemoryItem[] {
   const base = DEFAULT_MEMORIES.filter((m) => !save.removedMemoryIds.includes(m.id)).map((m) => ({
     ...m,

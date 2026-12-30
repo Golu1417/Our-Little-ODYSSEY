@@ -1,13 +1,11 @@
-import { DEFAULT_FINAL_GIFT, DEFAULT_FINAL_LETTER, MAIN_CHAPTER_IDS, WORLDS } from '../data/memories';
+import { MAIN_CHAPTER_IDS, WORLDS } from '../data/memories';
 import { AudioEngine } from '../game/audio';
 import { Our2026Engine } from '../game/engine';
 import { mountConstellationGame, mountMemoryPairsGame } from '../game/minigames';
 import { NarrationEngine } from '../game/narration';
-import { generatePersonalizedNote, NOTE_TONES, type NoteTone } from '../game/personalize';
 import {
+  appendNewMemory,
   createInitialSave,
-  deleteCustomPhoto,
-  exportPersonalization,
   getFinalGift,
   getFinalLetter,
   getMergedMemories,
@@ -19,13 +17,9 @@ import {
   loadSave,
   persistSave,
   resetGameplayProgressOnly,
-  saveAudioClip,
   saveCustomPhoto,
-  saveGiftMedia,
 } from '../game/storage';
 import type {
-  FinalGift,
-  FinalLetter,
   Interactable,
   MemoryItem,
   NoteItem,
@@ -68,7 +62,7 @@ export class GameApp {
   private activeMemoriesCache: MemoryItem[] = [];
   private lightboxPlaylist: MemoryItem[] = [];
   private lightboxIdx = 0;
-  private studioTab: 'memories' | 'treasures' | 'notes' | 'finale' = 'memories';
+  private savingNewMemory = false;
   private nainaDialogIdx = 0;
 
   constructor() {
@@ -871,260 +865,157 @@ export class GameApp {
     this.openModal('modal-chapters');
   }
 
-  private openStudioModal(initialTab?: 'memories' | 'treasures' | 'notes' | 'finale'): void {
-    if (initialTab) this.studioTab = initialTab;
-    document.querySelectorAll('.studio-tab').forEach((t) => {
-      t.classList.toggle('active', (t as HTMLElement).dataset.tab === this.studioTab);
-    });
-    this.renderStudioBody();
+  private openPhotoStudioModal(): void {
+    this.renderPhotoStudio();
     this.openModal('modal-studio');
   }
 
-  private renderStudioBody(): void {
+  private renderPhotoStudio(): void {
     const body = qs('#studio-body');
-    body.innerHTML = '';
+    const today = new Date().toISOString().slice(0, 10);
+    let selectedDataUrl = '';
+    let selectedFileName = '';
+    let selectedAspect = 0.75;
 
-    if (this.studioTab === 'memories') {
-      this.activeMemoriesCache.forEach((mem) => {
-        const card = document.createElement('div');
-        card.className = 'studio-card';
-        card.innerHTML = `
-          <div>
-            <img class="cine-grade" src="${mem.photoUrl}" alt="${mem.title}" />
-            <label class="btn btn-ghost btn-sm file-label" style="width:100%;margin-top:6px;font-size:10.5px;padding:5px">
-              Replace<input type="file" accept="image/*" data-replace-photo="1" hidden />
-            </label>
-            <button type="button" class="btn btn-danger btn-sm" data-remove-mem="1" style="width:100%;margin-top:5px;font-size:10.5px;padding:5px">Remove</button>
-          </div>
-          <div class="studio-fields">
-            <div class="studio-field"><label>Title</label><input data-field="title" value="${this.esc(mem.title)}" /></div>
-            <div class="studio-field"><label>Date (YYYY-MM-DD)</label><input data-field="date" value="${this.esc(mem.date)}" /></div>
-            <div class="studio-field"><label>Location</label><input data-field="location" value="${this.esc(mem.location)}" /></div>
-            <div class="studio-field"><label>Voice Note (optional)</label><input type="file" accept="audio/*" data-audio-upload="1" /></div>
-            <div class="studio-field full"><label>Caption / Story</label><textarea data-field="story">${this.esc(mem.story)}</textarea></div>
-            <div class="studio-field full">
-              <label>Our Little ODYSSEY Note</label>
-              <div style="display:flex;gap:6px;margin-bottom:4px;flex-wrap:wrap">
-                <select data-tone-select="1" style="background:rgba(10,6,18,0.6);color:#fff;border:1px solid rgba(245,212,173,0.28);border-radius:8px;padding:4px 8px;font-size:11.5px">
-                  ${NOTE_TONES.map((t) => `<option value="${t}">${t}</option>`).join('')}
-                </select>
-                <button type="button" class="btn btn-ghost btn-sm" data-gen-note="1" style="padding:4px 10px;font-size:11px">Suggest Note</button>
-              </div>
-              <textarea data-field="message">${this.esc(mem.message)}</textarea>
+    body.innerHTML = `
+      <div class="photo-studio-card">
+        <div class="photo-studio-preview-col">
+          <label class="photo-studio-drop" for="ps-file-input" id="ps-drop-zone">
+            <img id="ps-preview-img" class="photo-studio-preview cine-grade hidden" alt="New memory preview" />
+            <div id="ps-drop-empty" class="photo-studio-empty">
+              <span class="ps-empty-icon">&#128247;</span>
+              <strong>Choose a Photograph</strong>
+              <span>Tap or click to preview before saving</span>
             </div>
-          </div>
-        `;
-        card.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-field]').forEach((input) => {
-          input.addEventListener('input', () => {
-            const field = input.dataset.field as keyof MemoryItem;
-            this.save.customMemories[mem.id] = { ...(this.save.customMemories[mem.id] ?? {}), [field]: input.value };
-            persistSave(this.save);
-            const cached = this.activeMemoriesCache.find((x) => x.id === mem.id);
-            if (cached) (cached as unknown as Record<string, unknown>)[field] = input.value;
-          });
-        });
-        card.querySelector<HTMLInputElement>('[data-replace-photo]')?.addEventListener('change', (ev) => {
-          const file = (ev.target as HTMLInputElement).files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            await saveCustomPhoto(mem.id, String(reader.result));
-            this.save.customMemories[mem.id] = { ...(this.save.customMemories[mem.id] ?? {}), hasCustomPhoto: true };
-            persistSave(this.save);
-            await this.refreshHydratedMemories();
-            this.renderStudioBody();
-            this.showToast('Photo Replaced Privately', mem.title, 'Stored on this device only.');
-          };
-          reader.readAsDataURL(file);
-        });
-        card.querySelector<HTMLButtonElement>('[data-remove-mem]')?.addEventListener('click', async () => {
-          if (!confirm(`Remove "${mem.title}"?`)) return;
-          if (mem.isCustom) this.save.addedMemories = this.save.addedMemories.filter((m) => m.id !== mem.id);
-          else this.save.removedMemoryIds.push(mem.id);
-          await deleteCustomPhoto(mem.id);
-          persistSave(this.save);
-          await this.refreshHydratedMemories();
-          this.renderStudioBody();
-        });
-        card.querySelector<HTMLButtonElement>('[data-gen-note]')?.addEventListener('click', () => {
-          const sel = card.querySelector<HTMLSelectElement>('[data-tone-select]');
-          const ta = card.querySelector<HTMLTextAreaElement>('textarea[data-field="message"]');
-          if (!sel || !ta) return;
-          const next = generatePersonalizedNote(mem.title, sel.value as NoteTone, Math.floor(Math.random() * 100));
-          ta.value = next;
-          this.save.customMemories[mem.id] = { ...(this.save.customMemories[mem.id] ?? {}), message: next };
-          persistSave(this.save);
-          const cached = this.activeMemoriesCache.find((x) => x.id === mem.id);
-          if (cached) cached.message = next;
-        });
-        card.querySelector<HTMLInputElement>('[data-audio-upload]')?.addEventListener('change', (ev) => {
-          const file = (ev.target as HTMLInputElement).files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            await saveAudioClip(mem.id, String(reader.result));
-            this.showToast('Voice Note Saved', mem.title, 'Plays automatically inside this memory.');
-          };
-          reader.readAsDataURL(file);
-        });
-        body.appendChild(card);
-      });
-    } else if (this.studioTab === 'treasures') {
-      getMergedTreasures(this.save).forEach((tr) => {
-        const w = WORLDS.find((x) => x.id === tr.worldId)!;
-        const card = document.createElement('div');
-        card.className = 'studio-card-single';
-        card.innerHTML = `
-          <div class="studio-fields">
-            <div class="studio-field"><label>${SHAPE_ICON[tr.shape]} ${w.title} ${tr.rare ? 'RARE' : ''}</label><input data-tfield="title" value="${this.esc(tr.title)}" /></div>
-            <div class="studio-field"><label>Category</label><input data-tfield="category" value="${this.esc(tr.category)}" /></div>
-            <div class="studio-field full"><label>Hint</label><input data-tfield="hint" value="${this.esc(tr.hint)}" /></div>
-            <div class="studio-field full"><label>Message / Gift</label><textarea data-tfield="message">${this.esc(tr.message)}</textarea></div>
-            <div class="studio-field"><label>Extra Caption</label><input data-tfield="extraCaption" value="${this.esc(tr.extraCaption ?? '')}" /></div>
-            <div class="studio-field"><label>Secret Photo (local)</label><input type="file" accept="image/*" data-tr-photo="1" /></div>
-          </div>
-        `;
-        card.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-tfield]').forEach((inp) => {
-          inp.addEventListener('input', () => {
-            const key = inp.dataset.tfield as keyof TreasureItem;
-            this.save.customTreasures[tr.id] = { ...(this.save.customTreasures[tr.id] ?? {}), [key]: inp.value };
-            persistSave(this.save);
-          });
-        });
-        card.querySelector<HTMLInputElement>('[data-tr-photo]')?.addEventListener('change', (ev) => {
-          const f = (ev.target as HTMLInputElement).files?.[0];
-          if (!f) return;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            await saveCustomPhoto(tr.id, String(reader.result));
-            this.showToast('Secret Photo Attached', tr.title, 'Saved privately in your browser.');
-          };
-          reader.readAsDataURL(f);
-        });
-        body.appendChild(card);
-      });
-    } else if (this.studioTab === 'notes') {
-      getMergedNotes(this.save).forEach((note) => {
-        const card = document.createElement('div');
-        card.className = 'studio-card-single';
-        card.innerHTML = `
-          <div class="studio-fields">
-            <div class="studio-field"><label>${note.kind} Title</label><input data-nfield="title" value="${this.esc(note.title)}" /></div>
-            <div class="studio-field"><label>Signature</label><input data-nfield="sign" value="${this.esc(note.sign)}" /></div>
-            <div class="studio-field full"><label>Message</label><textarea data-nfield="body">${this.esc(note.body)}</textarea></div>
-          </div>
-        `;
-        card.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-nfield]').forEach((inp) => {
-          inp.addEventListener('input', () => {
-            this.save.customNotes[note.id] = { ...(this.save.customNotes[note.id] ?? {}), [inp.dataset.nfield as keyof NoteItem]: inp.value };
-            persistSave(this.save);
-          });
-        });
-        body.appendChild(card);
-      });
-    } else {
-      const letter = getFinalLetter(this.save);
-      const gift = getFinalGift(this.save);
-      const card = document.createElement('div');
-      card.className = 'studio-card-single';
-      card.innerHTML = `
-        <div class="studio-fields">
-          <div class="studio-field full"><label>Final Letter Salutation</label><input data-lfield="salutation" value="${this.esc(letter.salutation)}" /></div>
-          <div class="studio-field full"><label>Final Personal Message to Naina</label><textarea style="min-height:170px" data-lfield="body">${this.esc(letter.body)}</textarea></div>
-          <div class="studio-field full"><label>Signature</label><textarea data-lfield="signature">${this.esc(letter.signature)}</textarea></div>
-          <div class="studio-field"><label>Surprise Gift Title</label><input data-gfield="title" value="${this.esc(gift.title)}" /></div>
-          <div class="studio-field"><label>Special Date</label><input data-gfield="specialDate" value="${this.esc(gift.specialDate)}" /></div>
-          <div class="studio-field full"><label>Gift Message</label><textarea data-gfield="message">${this.esc(gift.message)}</textarea></div>
-          <div class="studio-field"><label>Gift Photo (local)</label><input type="file" accept="image/*" data-gift-photo="1" /></div>
-          <div class="studio-field"><label>Gift Audio / Video (local)</label><input type="file" accept="audio/*,video/*" data-gift-media="1" /></div>
+            <input id="ps-file-input" type="file" accept="image/*" hidden />
+          </label>
+          <p id="ps-file-name" class="ps-file-name">No photo selected yet</p>
         </div>
-      `;
-      card.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-lfield]').forEach((inp) => {
-        inp.addEventListener('input', () => {
-          const cur: FinalLetter = { ...(this.save.customFinalLetter ?? DEFAULT_FINAL_LETTER) };
-          cur[inp.dataset.lfield as keyof FinalLetter] = inp.value;
-          this.save.customFinalLetter = cur;
-          persistSave(this.save);
-        });
-      });
-      card.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-gfield]').forEach((inp) => {
-        inp.addEventListener('input', () => {
-          const cur: FinalGift = { ...(this.save.customFinalGift ?? DEFAULT_FINAL_GIFT) };
-          cur[inp.dataset.gfield as 'title' | 'specialDate' | 'message'] = inp.value;
-          this.save.customFinalGift = cur;
-          persistSave(this.save);
-        });
-      });
-      card.querySelector<HTMLInputElement>('[data-gift-photo]')?.addEventListener('change', (ev) => {
-        const f = (ev.target as HTMLInputElement).files?.[0];
-        if (!f) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
-          await saveGiftMedia('photo', String(reader.result));
-          this.save.customFinalGift = { ...(this.save.customFinalGift ?? DEFAULT_FINAL_GIFT), hasPhoto: true };
-          persistSave(this.save);
-          this.showToast('Gift Photo Saved', 'Final Surprise Ready', 'Stored on this device only.');
-        };
-        reader.readAsDataURL(f);
-      });
-      card.querySelector<HTMLInputElement>('[data-gift-media]')?.addEventListener('change', (ev) => {
-        const f = (ev.target as HTMLInputElement).files?.[0];
-        if (!f) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
-          await saveGiftMedia('media', String(reader.result));
-          this.save.customFinalGift = {
-            ...(this.save.customFinalGift ?? DEFAULT_FINAL_GIFT),
-            hasMedia: true,
-            mediaType: f.type.startsWith('video/') ? 'video' : 'audio',
-          };
-          persistSave(this.save);
-          this.showToast('Gift Media Saved', 'Final Surprise Ready', 'Stored on this device only.');
-        };
-        reader.readAsDataURL(f);
-      });
-      body.appendChild(card);
-    }
-  }
+        <div class="studio-fields">
+          <div class="studio-field">
+            <label for="ps-title">Memory Title *</label>
+            <input id="ps-title" type="text" placeholder="e.g. Evening Coffee Walk" maxlength="120" />
+          </div>
+          <div class="studio-field">
+            <label for="ps-date">Date *</label>
+            <input id="ps-date" type="date" value="${today}" />
+          </div>
+          <div class="studio-field full">
+            <label for="ps-location">Location (optional)</label>
+            <input id="ps-location" type="text" placeholder="e.g. Pune Lakeside" maxlength="120" />
+          </div>
+          <div class="studio-field full">
+            <label for="ps-story">Caption / Story</label>
+            <textarea id="ps-story" placeholder="Write the memory behind this photograph..."></textarea>
+          </div>
+          <div class="studio-field full">
+            <label for="ps-message">Personal Note (optional)</label>
+            <textarea id="ps-message" placeholder="Add a short love note for this page of our album..."></textarea>
+          </div>
+          <div class="studio-field full photo-studio-actions">
+            <p id="ps-status" class="ps-status"></p>
+            <button id="ps-save-btn" type="button" class="btn btn-primary btn-glow">Save New Memory &#10084;&#65039;</button>
+          </div>
+        </div>
+      </div>
+      <div class="readonly-lock-note">
+        <span>&#128274;</span>
+        <span>All <strong>${this.activeMemoriesCache.length}</strong> saved memories and treasures are permanently read-only and cannot be edited, replaced, or deleted. Only new memories can be added through Photo Studio.</span>
+      </div>
+    `;
 
-  private addNewPrivatePhoto(): void {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.onchange = () => {
-      const f = input.files?.[0];
+    const fileInput = body.querySelector<HTMLInputElement>('#ps-file-input')!;
+    const previewImg = body.querySelector<HTMLImageElement>('#ps-preview-img')!;
+    const dropEmpty = body.querySelector<HTMLElement>('#ps-drop-empty')!;
+    const fileNameEl = body.querySelector<HTMLElement>('#ps-file-name')!;
+    const titleEl = body.querySelector<HTMLInputElement>('#ps-title')!;
+    const dateEl = body.querySelector<HTMLInputElement>('#ps-date')!;
+    const locEl = body.querySelector<HTMLInputElement>('#ps-location')!;
+    const storyEl = body.querySelector<HTMLTextAreaElement>('#ps-story')!;
+    const msgEl = body.querySelector<HTMLTextAreaElement>('#ps-message')!;
+    const statusEl = body.querySelector<HTMLElement>('#ps-status')!;
+    const saveBtn = body.querySelector<HTMLButtonElement>('#ps-save-btn')!;
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
       if (!f) return;
+      if (!f.type.startsWith('image/')) {
+        statusEl.textContent = 'Please select a valid image file.';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const dataUrl = String(reader.result);
         const img = new Image();
-        img.onload = async () => {
-          const id = `custom-${Date.now()}`;
-          await saveCustomPhoto(id, dataUrl);
-          this.save.addedMemories.push({
-            id,
-            worldId: 'memories_world',
-            photoFile: f.name,
-            photoUrl: dataUrl,
-            aspect: Number((img.width / Math.max(1, img.height)).toFixed(3)),
-            title: f.name.replace(/\.[^.]+$/, ''),
-            date: new Date().toISOString().slice(0, 10),
-            location: 'Add where we were',
-            story: 'Write the real story behind this photo.',
-            message: 'A private memory added just for us.',
-            isCustom: true,
-            hasCustomPhoto: true,
-          });
-          persistSave(this.save);
-          await this.refreshHydratedMemories();
-          this.refreshHud();
-          this.openStudioModal('memories');
+        img.onload = () => {
+          selectedDataUrl = dataUrl;
+          selectedFileName = f.name;
+          selectedAspect = Number((img.width / Math.max(1, img.height)).toFixed(3));
+          previewImg.src = dataUrl;
+          previewImg.classList.remove('hidden');
+          dropEmpty.classList.add('hidden');
+          fileNameEl.textContent = `${f.name} (${img.width}×${img.height})`;
+          if (!titleEl.value.trim()) {
+            titleEl.value = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+          }
+          statusEl.textContent = 'Ready to save this new memory!';
         };
         img.src = dataUrl;
       };
       reader.readAsDataURL(f);
-    };
-    input.click();
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      if (this.savingNewMemory) return;
+      const title = titleEl.value.trim();
+      const date = dateEl.value.trim() || today;
+      if (!selectedDataUrl) {
+        statusEl.textContent = 'Please choose a photograph first.';
+        return;
+      }
+      if (!title) {
+        statusEl.textContent = 'Please enter a title for this new memory.';
+        titleEl.focus();
+        return;
+      }
+      this.savingNewMemory = true;
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+      try {
+        const id = `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const created = appendNewMemory(this.save, {
+          id,
+          worldId: 'memories_world',
+          photoFile: selectedFileName || `${id}.jpg`,
+          photoUrl: selectedDataUrl,
+          aspect: selectedAspect,
+          title,
+          date,
+          location: locEl.value.trim() || 'Our Little Odyssey',
+          story: storyEl.value.trim() || 'A new page added to our love story.',
+          message: msgEl.value.trim() || 'Saved forever in our album.',
+        });
+        if (!created) {
+          statusEl.textContent = 'This memory was already saved (duplicate prevented).';
+          return;
+        }
+        await saveCustomPhoto(id, selectedDataUrl);
+        await this.refreshHydratedMemories();
+        this.refreshHud();
+        this.showToast('New Memory Saved ❤️', title, 'Added permanently to OUR MEMORIES.');
+        this.openGalleryModal('grid');
+        window.setTimeout(() => {
+          const grid = document.querySelector('#gallery-grid');
+          if (grid) grid.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      } catch {
+        statusEl.textContent = 'Could not save this photo. Please try a smaller image file.';
+      } finally {
+        this.savingNewMemory = false;
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = 'Save New Memory &#10084;&#65039;';
+      }
+    });
   }
 
   private async launchSurpriseEnding(): Promise<void> {
@@ -1178,10 +1069,6 @@ export class GameApp {
         qs('#btn-continue').classList.add('hidden');
         qs('#main-menu').classList.add('visible');
         this.engine.setMode('menu');
-      },
-      onEditFinale: () => {
-        this.endingDirector?.stop();
-        this.openStudioModal('finale');
       },
     });
     await this.endingDirector.start();
@@ -1285,7 +1172,7 @@ export class GameApp {
     });
     qs('#btn-menu-studio').addEventListener('click', () => {
       this.audio.unlock();
-      this.openStudioModal('memories');
+      this.openPhotoStudioModal();
     });
     qs('#btn-menu-settings').addEventListener('click', () => this.openModal('modal-settings'));
 
@@ -1356,15 +1243,13 @@ export class GameApp {
     qs('#btn-mem-prev').addEventListener('click', () => this.stepLightbox(-1));
     qs('#btn-mem-next').addEventListener('click', () => this.stepLightbox(1));
     qs('#btn-slideshow-toggle').addEventListener('click', () => this.toggleSlideshow());
-    qs('#btn-mem-edit').addEventListener('click', () => this.openStudioModal('memories'));
-    qs('#btn-letter-edit').addEventListener('click', () => this.openStudioModal('notes'));
+    qs('#btn-gal-photo-studio').addEventListener('click', () => this.openPhotoStudioModal());
     qs('#btn-gal-slideshow').addEventListener('click', () => {
       if (this.activeMemoriesCache.length === 0) return;
       void this.openMemoryModal(this.activeMemoriesCache[0], { playlist: this.activeMemoriesCache });
       window.setTimeout(() => this.toggleSlideshow(), 120);
     });
     qs('#btn-tr-collection').addEventListener('click', () => this.openTreasuresCollection());
-    qs('#btn-tr-edit').addEventListener('click', () => this.openStudioModal('treasures'));
     document.querySelectorAll('.gallery-tab').forEach((tab) => {
       tab.addEventListener('click', () => this.openGalleryModal((tab as HTMLElement).dataset.gtab as 'grid' | 'timeline'));
     });
@@ -1374,7 +1259,7 @@ export class GameApp {
     qs('#btn-pause-chapters').addEventListener('click', () => this.openChaptersModal());
     qs('#btn-pause-treasures').addEventListener('click', () => this.openTreasuresCollection());
     qs('#btn-pause-gallery').addEventListener('click', () => this.openGalleryModal('grid'));
-    qs('#btn-pause-studio').addEventListener('click', () => this.openStudioModal());
+    qs('#btn-pause-studio').addEventListener('click', () => this.openPhotoStudioModal());
     qs('#btn-pause-settings').addEventListener('click', () => this.openModal('modal-settings'));
     qs('#btn-pause-menu').addEventListener('click', () => {
       this.closeAllModals(false);
@@ -1390,46 +1275,8 @@ export class GameApp {
       if (this.activeModal !== 'modal-minigame') this.closeAllModals();
     });
 
-    // Studio
-    qs('#btn-studio-add-photo').addEventListener('click', () => this.addNewPrivatePhoto());
-    document.querySelectorAll('.studio-tab').forEach((tab) => {
-      tab.addEventListener('click', () =>
-        this.openStudioModal((tab as HTMLElement).dataset.tab as 'memories' | 'treasures' | 'notes' | 'finale'),
-      );
-    });
-    qs('#btn-studio-export').addEventListener('click', () => {
-      const blob = new Blob([exportPersonalization(this.save)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'our-2026-with-naina-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-    qs<HTMLInputElement>('#input-studio-import').addEventListener('change', (e) => {
-      const f = (e.target as HTMLInputElement).files?.[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          if (parsed.customMemories) this.save.customMemories = parsed.customMemories;
-          if (parsed.addedMemories) this.save.addedMemories = parsed.addedMemories;
-          if (parsed.removedMemoryIds) this.save.removedMemoryIds = parsed.removedMemoryIds;
-          if (parsed.customNotes) this.save.customNotes = parsed.customNotes;
-          if (parsed.customTreasures) this.save.customTreasures = parsed.customTreasures;
-          if (parsed.customFinalLetter) this.save.customFinalLetter = parsed.customFinalLetter;
-          if (parsed.customFinalGift) this.save.customFinalGift = parsed.customFinalGift;
-          persistSave(this.save);
-          await this.refreshHydratedMemories();
-          this.renderStudioBody();
-          this.showToast('Imported!', 'Backup Restored', 'All memories and gifts updated.');
-        } catch {
-          this.showToast('Import Failed', 'Invalid JSON', 'Please choose an exported backup file.');
-        }
-      };
-      reader.readAsText(f);
-    });
+    // Photo Studio (Add New Memories Only)
+    qs('#btn-studio-view-gallery').addEventListener('click', () => this.openGalleryModal('grid'));
 
     // Settings
     const apply = () => {

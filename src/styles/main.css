@@ -2237,3 +2237,104 @@ body.cinematic .music-mini-pill {
     bottom: max(56px, calc(env(safe-area-inset-bottom) + 48px));
   }
 }
+
+/* ====== READ-ONLY ALBUM — PHOTO STUDIO (ADD NEW MEMORIES ONLY) ====== */
+.photo-studio-card {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 244, 236, 0.05);
+  border: 1px solid rgba(245, 212, 173, 0.22);
+}
+.photo-studio-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.photo-studio-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 290px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(245, 212, 173, 0.42);
+  background: rgba(12, 8, 22, 0.55);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.photo-studio-drop:hover {
+  border-color: var(--peach);
+  background: rgba(245, 212, 173, 0.08);
+}
+.photo-studio-preview {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+.photo-studio-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 240, 230, 0.78);
+  font-size: 12.5px;
+}
+.photo-studio-empty strong {
+  color: var(--peach);
+  font-size: 14px;
+}
+.ps-empty-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+.ps-file-name {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 240, 230, 0.58);
+  text-align: center;
+  word-break: break-all;
+}
+.photo-studio-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.ps-status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--peach);
+}
+.readonly-lock-note {
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(155, 224, 200, 0.08);
+  border: 1px solid rgba(155, 224, 200, 0.24);
+  color: rgba(235, 248, 244, 0.86);
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 720px) {
+  .photo-studio-card {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .photo-studio-drop {
+    min-height: 220px;
+  }
+}

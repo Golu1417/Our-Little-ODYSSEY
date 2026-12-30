@@ -17,7 +17,6 @@ export interface EndingContext {
   onJourneyCompleted: () => void;
   onReliveJourney: () => void;
   onExitStory: () => void;
-  onEditFinale: () => void;
 }
 
 export class EndingDirector {
@@ -113,7 +112,6 @@ export class EndingDirector {
           <p id="letter-sign-out" class="ending-letter-sign hidden">${this.esc(this.ctx.letter.signature)}</p>
         </div>
         <div class="ending-actions">
-          <button id="btn-edit-letter-live" class="btn btn-ghost btn-sm" type="button">Edit Message</button>
           <button id="btn-open-gift" class="btn btn-primary btn-glow" type="button">Open Your Surprise Gift 🎁</button>
         </div>
       </div>
@@ -131,7 +129,6 @@ export class EndingDirector {
     };
     step();
 
-    this.ctx.wrap.querySelector('#btn-edit-letter-live')?.addEventListener('click', () => this.ctx.onEditFinale());
     this.ctx.wrap.querySelector('#btn-open-gift')?.addEventListener('click', () => {
       this.timers.forEach((t) => window.clearTimeout(t));
       this.timers = [];
@@ -165,7 +162,6 @@ export class EndingDirector {
                 : ''
           }
           <div class="ending-actions">
-            <button id="btn-edit-gift" class="btn btn-ghost btn-sm" type="button">Customize Gift</button>
             <button id="btn-to-celebration" class="btn btn-primary btn-glow" type="button">Celebrate Our Forever ❤️</button>
           </div>
         </div>
@@ -178,7 +174,6 @@ export class EndingDirector {
       this.ctx.wrap.querySelector('#gift-closed')?.classList.add('hidden');
       this.ctx.wrap.querySelector('#gift-opened')?.classList.remove('hidden');
     });
-    this.ctx.wrap.querySelector('#btn-edit-gift')?.addEventListener('click', () => this.ctx.onEditFinale());
     this.ctx.wrap.querySelector('#btn-to-celebration')?.addEventListener('click', () => this.runCelebration());
   }
 

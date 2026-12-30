@@ -88,7 +88,7 @@
             <button id="btn-menu-gates" class="link-pill" type="button">Four Gates of Forever</button>
             <button id="btn-menu-gallery" class="link-pill" type="button">OUR MEMORIES</button>
             <button id="btn-menu-treasures" class="link-pill" type="button">Little Treasures</button>
-            <button id="btn-menu-studio" class="link-pill" type="button">Memory Studio</button>
+            <button id="btn-menu-studio" class="link-pill" type="button">Photo Studio</button>
             <button id="btn-menu-settings" class="link-pill" type="button">Settings</button>
             <button id="btn-pwa-install" class="link-pill hidden" type="button">&#128241; Install App</button>
           </div>
@@ -250,7 +250,6 @@
             </div>
             <div class="lightbox-controls">
               <button id="btn-slideshow-toggle" class="btn btn-secondary btn-sm" type="button">&#9654; Slideshow</button>
-              <button id="btn-mem-edit" class="btn btn-ghost btn-sm" type="button">Edit Photo &amp; Caption</button>
               <button class="btn btn-primary btn-sm" data-close="modal-memory" type="button">Close</button>
             </div>
           </div>
@@ -270,7 +269,6 @@
           <p id="tr-extra" class="tr-extra"></p>
           <div class="treasure-actions">
             <button id="btn-tr-collection" class="btn btn-secondary btn-sm" type="button">View Little Treasures</button>
-            <button id="btn-tr-edit" class="btn btn-ghost btn-sm" type="button">Customize</button>
             <button class="btn btn-primary btn-sm" data-close="modal-treasure" type="button">Keep Treasure</button>
           </div>
         </div>
@@ -300,7 +298,6 @@
           <p id="letter-body" class="letter-body"></p>
           <p id="letter-sign" class="letter-sign"></p>
           <div class="letter-actions">
-            <button id="btn-letter-edit" class="btn btn-ghost btn-sm" type="button">Personalize</button>
             <button class="btn btn-primary btn-sm" data-close="modal-letter" type="button">Fold &amp; Continue</button>
           </div>
         </div>
@@ -345,8 +342,9 @@
             <h2 class="modal-title">OUR MEMORIES</h2>
           </div>
           <div class="gallery-header-actions">
+            <button id="btn-gal-photo-studio" class="btn btn-secondary btn-sm" type="button">+ Photo Studio</button>
             <button id="btn-gal-slideshow" class="btn btn-primary btn-sm" type="button">&#9654; Slideshow</button>
-            <span id="gallery-count" class="pill-counter">0 / 20</span>
+            <span id="gallery-count" class="pill-counter">0 / 42</span>
           </div>
         </div>
         <div class="studio-tabs">
@@ -367,7 +365,7 @@
           <button id="btn-pause-chapters" class="btn btn-secondary" type="button">Chapters &amp; Worlds</button>
           <button id="btn-pause-treasures" class="btn btn-secondary" type="button">Our Little Treasures &#10084;&#65039;</button>
           <button id="btn-pause-gallery" class="btn btn-secondary" type="button">OUR MEMORIES</button>
-          <button id="btn-pause-studio" class="btn btn-secondary" type="button">Memory Studio (Private Upload)</button>
+          <button id="btn-pause-studio" class="btn btn-secondary" type="button">Photo Studio (Add New Memory)</button>
           <button id="btn-pause-settings" class="btn btn-secondary" type="button">Audio &amp; Settings</button>
           <button id="btn-pause-menu" class="btn btn-ghost" type="button">Return to Title</button>
         </div>
@@ -404,32 +402,21 @@
         </div>
       </div>
 
-      <!-- Private Local Memory Studio -->
+      <!-- Read-Only Album Photo Studio — Add New Memories Only -->
       <div id="modal-studio" class="modal modal-wide hidden" role="dialog" aria-modal="true">
         <button class="modal-close" data-close="modal-studio" type="button" aria-label="Close">&times;</button>
         <div class="modal-header-row">
           <div>
-            <p class="eyebrow">Private Local Studio &bull; Stays On This Device</p>
-            <h2 class="modal-title">Personalize Our 2026</h2>
+            <p class="eyebrow">Memories &bull; Add New Pages Only</p>
+            <h2 class="modal-title">Photo Studio</h2>
           </div>
           <div class="studio-top-btns">
-            <button id="btn-studio-add-photo" class="btn btn-primary btn-sm" type="button">+ Add Photo</button>
-            <button id="btn-studio-export" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
-            <label class="btn btn-ghost btn-sm file-label">
-              Import JSON
-              <input id="input-studio-import" type="file" accept=".json" hidden />
-            </label>
+            <button id="btn-studio-view-gallery" class="btn btn-secondary btn-sm" type="button">View Existing Memories</button>
           </div>
         </div>
         <p class="modal-desc">
-          Edit real captions, dates, places, hidden treasures, voice clips, and the final message &amp; gift for Naina. Stored privately inside this browser.
+          Upload a new photograph to add a new memory to our gallery. Previously saved memories and treasures are permanently locked so our story stays untouched forever.
         </p>
-        <div class="studio-tabs">
-          <button class="studio-tab active" data-tab="memories" type="button">Photos &amp; Timeline</button>
-          <button class="studio-tab" data-tab="treasures" type="button">Little Treasures</button>
-          <button class="studio-tab" data-tab="notes" type="button">Notes &amp; Jokes</button>
-          <button class="studio-tab" data-tab="finale" type="button">Final Letter &amp; Gift</button>
-        </div>
         <div id="studio-body" class="studio-body"></div>
       </div>
 
