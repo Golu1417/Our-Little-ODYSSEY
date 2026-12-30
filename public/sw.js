@@ -1,4 +1,4 @@
-const CACHE_NAME = 'our-little-odyssey-v4';
+const CACHE_NAME = 'our-little-odyssey-v5';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './logo.png', './favicon.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

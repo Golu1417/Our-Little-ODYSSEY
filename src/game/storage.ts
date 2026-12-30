@@ -1,3 +1,4 @@
+import { BAKED_EDITS } from '../data/bakedEdits';
 import { DEFAULT_FINAL_GIFT, DEFAULT_FINAL_LETTER, DEFAULT_MEMORIES, DEFAULT_NOTES, DEFAULT_TREASURES } from '../data/memories';
 import type { FinalGift, FinalLetter, GameSettings, MemoryItem, NoteItem, SaveState, TreasureItem } from '../types';
 
@@ -110,6 +111,7 @@ export function persistSave(save: SaveState): void {
 export function getMergedMemories(save: SaveState): MemoryItem[] {
   const base = DEFAULT_MEMORIES.filter((m) => !save.removedMemoryIds.includes(m.id)).map((m) => ({
     ...m,
+    ...(BAKED_EDITS.customMemories[m.id] ?? {}),
     ...(save.customMemories[m.id] ?? {}),
   }));
   const custom = (save.addedMemories ?? []).map((m) => ({
@@ -122,6 +124,7 @@ export function getMergedMemories(save: SaveState): MemoryItem[] {
 export function getMergedNotes(save: SaveState): NoteItem[] {
   return DEFAULT_NOTES.map((n) => ({
     ...n,
+    ...(BAKED_EDITS.customNotes[n.id] ?? {}),
     ...(save.customNotes[n.id] ?? {}),
   }));
 }
@@ -129,16 +132,17 @@ export function getMergedNotes(save: SaveState): NoteItem[] {
 export function getMergedTreasures(save: SaveState): TreasureItem[] {
   return DEFAULT_TREASURES.map((t) => ({
     ...t,
+    ...(BAKED_EDITS.customTreasures[t.id] ?? {}),
     ...(save.customTreasures[t.id] ?? {}),
   }));
 }
 
 export function getFinalLetter(save: SaveState): FinalLetter {
-  return save.customFinalLetter ?? { ...DEFAULT_FINAL_LETTER };
+  return save.customFinalLetter ?? { ...BAKED_EDITS.customFinalLetter };
 }
 
 export function getFinalGift(save: SaveState): FinalGift {
-  return save.customFinalGift ?? { ...DEFAULT_FINAL_GIFT };
+  return save.customFinalGift ?? { ...BAKED_EDITS.customFinalGift };
 }
 
 function openMediaDb(): Promise<IDBDatabase> {
@@ -228,8 +232,8 @@ export function exportPersonalization(save: SaveState): string {
       removedMemoryIds: save.removedMemoryIds,
       customNotes: save.customNotes,
       customTreasures: save.customTreasures,
-      customFinalLetter: save.customFinalLetter ?? DEFAULT_FINAL_LETTER,
-      customFinalGift: save.customFinalGift ?? DEFAULT_FINAL_GIFT,
+      customFinalLetter: save.customFinalLetter ?? BAKED_EDITS.customFinalLetter ?? DEFAULT_FINAL_LETTER,
+      customFinalGift: save.customFinalGift ?? BAKED_EDITS.customFinalGift ?? DEFAULT_FINAL_GIFT,
     },
     null,
     2,

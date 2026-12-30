@@ -156,7 +156,7 @@ export class EndingDirector {
           <h2 class="modal-title">${this.esc(this.ctx.gift.title)}</h2>
           <p class="gift-date-pill">${this.esc(this.ctx.gift.specialDate)}</p>
           ${giftPhoto ? `<img class="gift-photo cine-grade" src="${giftPhoto}" alt="Your surprise gift" />` : ''}
-          <p class="gift-message">${this.esc(this.ctx.gift.message)}</p>
+          <p class="gift-message">${this.formatRichText(this.ctx.gift.message)}</p>
           ${
             giftMedia && this.ctx.gift.mediaType === 'audio'
               ? `<audio class="gift-media" controls src="${giftMedia}"></audio>`
@@ -248,6 +248,13 @@ export class EndingDirector {
       this.confettiRaf = requestAnimationFrame(tick);
     };
     tick();
+  }
+
+  private formatRichText(s: string): string {
+    const escaped = this.esc(s);
+    return escaped
+      .replace(/^# (.+)$/gm, '<strong style="font-size:1.18em;display:block;margin-bottom:6px;color:#ffdca8">$1</strong>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong style="color:#ffe4cf">$1</strong>');
   }
 
   private esc(s: string): string {
