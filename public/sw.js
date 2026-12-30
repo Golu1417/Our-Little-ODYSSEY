@@ -1,5 +1,5 @@
-const CACHE_NAME = 'our-little-odyssey-v3';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './logo.png', './favicon.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './audio/our-little-odyssey-theme.wav'];
+const CACHE_NAME = 'our-little-odyssey-v4';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './logo.png', './favicon.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -17,6 +17,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Don't intercept Range audio requests (ensures smooth streaming on Android Chrome & iOS Safari)
+  if (event.request.headers.get('range')) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
