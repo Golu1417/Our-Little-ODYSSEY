@@ -523,7 +523,7 @@ export class GameApp {
     const imgEl = qs<HTMLImageElement>('#tr-photo');
     const custom = await loadCustomPhoto(tr.id);
     const fallback = tr.photoRefId ? this.activeMemoriesCache.find((m) => m.id === tr.photoRefId)?.photoUrl : undefined;
-    const src = custom ?? fallback;
+    const src = custom ?? tr.photoUrl ?? fallback;
     if (src) {
       imgEl.src = src;
       imgEl.classList.remove('hidden');

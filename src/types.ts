@@ -91,6 +91,7 @@ export interface TreasureItem {
   message: string;
   extraCaption?: string;
   photoRefId?: string;
+  photoUrl?: string;
   position: { x: number; y: number; z: number };
 }
 

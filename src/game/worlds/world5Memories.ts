@@ -105,7 +105,7 @@ export function buildWorld5Memories(ctx: WorldBuildContext): BuiltWorld {
     group.add(createGardenLantern(lx, 0, lz, '#ffcfda', true).group);
   });
 
-  // Arrange ALL real & custom photographs chronologically across TWO glowing concentric gallery rings!
+  // Arrange ALL real & custom photographs chronologically across concentric glowing gallery rings!
   const sorted = [...ctx.allMemories].sort((a, b) => a.date.localeCompare(b.date));
   const frameRefs: { mesh: THREE.Group; baseY: number; phase: number; ring: THREE.Mesh }[] = [];
   let viewedIds = new Set<string>();
@@ -113,25 +113,54 @@ export function buildWorld5Memories(ctx: WorldBuildContext): BuiltWorld {
   let crystalDone = ctx.crystalCollected;
   let portalOpen = ctx.nextWorldUnlocked;
 
-  const innerCount = Math.min(8, Math.ceil(sorted.length * 0.4));
+  const total = sorted.length;
+  const r1Count = total > 26 ? 9 : Math.min(8, Math.ceil(total * 0.4));
+  const r2Count = total > 26 ? Math.ceil((total - r1Count) * 0.45) : total - r1Count;
+  const r3Count = Math.max(0, total - r1Count - r2Count);
+
   sorted.forEach((mem, idx) => {
-    const isInner = idx < innerCount;
-    const ringTotal = isInner ? innerCount : Math.max(1, sorted.length - innerCount);
-    const ringIdx = isInner ? idx : idx - innerCount;
-    const radius = isInner ? 8.8 : 14.8;
-    // Leave clean opening toward north portal (-Z) & south entrance (+Z)
-    const span = isInner ? Math.PI * 1.62 : Math.PI * 1.72;
+    let ringIdx = idx;
+    let ringTotal = r1Count;
+    let radius = 8.4;
+    let span = Math.PI * 1.62;
+    let fy = 2.15;
+    let maxH = total > 26 ? 1.95 : 2.45;
+    let maxW = total > 26 ? 1.75 : 2.3;
+    let style: 'polaroid' | 'floating' = 'polaroid';
+    let frameColor = '#ffd9be';
+
+    if (idx >= r1Count && idx < r1Count + r2Count) {
+      ringIdx = idx - r1Count;
+      ringTotal = Math.max(1, r2Count);
+      radius = total > 26 ? 12.6 : 14.8;
+      span = Math.PI * 1.72;
+      fy = total > 26 ? 2.65 : 2.65;
+      maxH = total > 26 ? 2.05 : 2.8;
+      maxW = total > 26 ? 1.85 : 2.6;
+      style = 'floating';
+      frameColor = '#e6c8ff';
+    } else if (idx >= r1Count + r2Count) {
+      ringIdx = idx - r1Count - r2Count;
+      ringTotal = Math.max(1, r3Count);
+      radius = 16.6;
+      span = Math.PI * 1.78;
+      fy = 3.1;
+      maxH = 2.15;
+      maxW = 1.9;
+      style = 'floating';
+      frameColor = '#ffd4e6';
+    }
+
     const startAng = Math.PI * 0.5 + (Math.PI * 2 - span) / 2;
     const ang = startAng + (ringIdx / Math.max(1, ringTotal - 1)) * span;
     const fx = Math.cos(ang) * radius;
     const fz = Math.sin(ang) * radius;
-    const fy = isInner ? 2.25 : 2.65;
 
     const built = createFramedPhotoMesh(mem.photoUrl, mem.aspect, {
-      style: isInner ? 'polaroid' : 'floating',
-      frameColor: isInner ? '#ffd9be' : '#e6c8ff',
-      maxH: isInner ? 2.45 : 2.8,
-      maxW: isInner ? 2.3 : 2.6,
+      style,
+      frameColor,
+      maxH,
+      maxW,
     });
     built.group.position.set(fx, fy, fz);
     built.group.lookAt(0, fy, 0);

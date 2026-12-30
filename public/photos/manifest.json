@@ -1,182 +1,475 @@
-﻿[
+[
     {
         "id":  1,
         "filename":  "photo-01.jpeg",
-        "url":  "/photos/photo-01.jpeg",
+        "url":  "./photos/photo-01.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.57 (1).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  1600,
         "height":  1200,
-        "aspect":  1.333
+        "aspect":  1.333,
+        "bytes":  228228
     },
     {
         "id":  2,
         "filename":  "photo-02.jpeg",
-        "url":  "/photos/photo-02.jpeg",
+        "url":  "./photos/photo-02.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.57 (2).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  1200,
         "height":  1600,
-        "aspect":  0.75
+        "aspect":  0.75,
+        "bytes":  163873
     },
     {
         "id":  3,
         "filename":  "photo-03.jpeg",
-        "url":  "/photos/photo-03.jpeg",
+        "url":  "./photos/photo-03.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.57.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  899,
         "height":  1599,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  135181
     },
     {
         "id":  4,
         "filename":  "photo-04.jpeg",
-        "url":  "/photos/photo-04.jpeg",
+        "url":  "./photos/photo-04.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.58 (1).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  900,
         "height":  1600,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  136341
     },
     {
         "id":  5,
         "filename":  "photo-05.jpeg",
-        "url":  "/photos/photo-05.jpeg",
+        "url":  "./photos/photo-05.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.58 (2).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  1600,
         "height":  1200,
-        "aspect":  1.333
+        "aspect":  1.333,
+        "bytes":  117078
     },
     {
         "id":  6,
         "filename":  "photo-06.jpeg",
-        "url":  "/photos/photo-06.jpeg",
+        "url":  "./photos/photo-06.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.58.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  900,
         "height":  1600,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  124155
     },
     {
         "id":  7,
         "filename":  "photo-07.jpeg",
-        "url":  "/photos/photo-07.jpeg",
+        "url":  "./photos/photo-07.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.59 (1).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  900,
         "height":  1600,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  186935
     },
     {
         "id":  8,
         "filename":  "photo-08.jpeg",
-        "url":  "/photos/photo-08.jpeg",
+        "url":  "./photos/photo-08.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.59 (2).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  901,
         "height":  1600,
-        "aspect":  0.563
+        "aspect":  0.563,
+        "bytes":  213228
     },
     {
         "id":  9,
         "filename":  "photo-09.jpeg",
-        "url":  "/photos/photo-09.jpeg",
+        "url":  "./photos/photo-09.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.16.59.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  899,
         "height":  1599,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  64217
     },
     {
         "id":  10,
         "filename":  "photo-10.jpeg",
-        "url":  "/photos/photo-10.jpeg",
+        "url":  "./photos/photo-10.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.00 (1).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  899,
         "height":  1599,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  84912
     },
     {
         "id":  11,
         "filename":  "photo-11.jpeg",
-        "url":  "/photos/photo-11.jpeg",
+        "url":  "./photos/photo-11.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.00 (2).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  899,
         "height":  1599,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  187349
     },
     {
         "id":  12,
         "filename":  "photo-12.jpeg",
-        "url":  "/photos/photo-12.jpeg",
+        "url":  "./photos/photo-12.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.00.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  900,
         "height":  1600,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  111120
     },
     {
         "id":  13,
         "filename":  "photo-13.jpeg",
-        "url":  "/photos/photo-13.jpeg",
+        "url":  "./photos/photo-13.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.01 (1).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  960,
         "height":  1280,
-        "aspect":  0.75
+        "aspect":  0.75,
+        "bytes":  140569
     },
     {
         "id":  14,
         "filename":  "photo-14.jpeg",
-        "url":  "/photos/photo-14.jpeg",
+        "url":  "./photos/photo-14.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.01 (2).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  960,
         "height":  1280,
-        "aspect":  0.75
+        "aspect":  0.75,
+        "bytes":  209814
     },
     {
         "id":  15,
         "filename":  "photo-15.jpeg",
-        "url":  "/photos/photo-15.jpeg",
+        "url":  "./photos/photo-15.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.01 (3).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  960,
         "height":  1280,
-        "aspect":  0.75
+        "aspect":  0.75,
+        "bytes":  181026
     },
     {
         "id":  16,
         "filename":  "photo-16.jpeg",
-        "url":  "/photos/photo-16.jpeg",
+        "url":  "./photos/photo-16.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.01.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  1280,
         "height":  960,
-        "aspect":  1.333
+        "aspect":  1.333,
+        "bytes":  163349
     },
     {
         "id":  17,
         "filename":  "photo-17.jpeg",
-        "url":  "/photos/photo-17.jpeg",
+        "url":  "./photos/photo-17.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.46 (1).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  1086,
         "height":  1448,
-        "aspect":  0.75
+        "aspect":  0.75,
+        "bytes":  292853
     },
     {
         "id":  18,
         "filename":  "photo-18.jpeg",
-        "url":  "/photos/photo-18.jpeg",
+        "url":  "./photos/photo-18.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.46 (2).jpeg",
+        "source":  "source-1-ai-imported",
         "width":  1280,
         "height":  960,
-        "aspect":  1.333
+        "aspect":  1.333,
+        "bytes":  90542
     },
     {
         "id":  19,
         "filename":  "photo-19.jpeg",
-        "url":  "/photos/photo-19.jpeg",
+        "url":  "./photos/photo-19.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.46.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  720,
         "height":  1280,
-        "aspect":  0.562
+        "aspect":  0.562,
+        "bytes":  69885
     },
     {
         "id":  20,
         "filename":  "photo-20.jpeg",
-        "url":  "/photos/photo-20.jpeg",
+        "url":  "./photos/photo-20.jpeg",
         "originalName":  "WhatsApp Image 2026-12-29 at 15.17.47.jpeg",
+        "source":  "source-1-ai-imported",
         "width":  720,
         "height":  1600,
-        "aspect":  0.45
+        "aspect":  0.45,
+        "bytes":  89420
+    },
+    {
+        "id":  21,
+        "filename":  "cafe-smiling-selfie.jpeg",
+        "url":  "./photos/cafe-smiling-selfie.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.37.57 (1).jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1080,
+        "height":  1920,
+        "aspect":  0.562,
+        "bytes":  193352
+    },
+    {
+        "id":  22,
+        "filename":  "chai-biskoot-friends.jpeg",
+        "url":  "./photos/chai-biskoot-friends.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 20.12.59.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1600,
+        "height":  1201,
+        "aspect":  1.332,
+        "bytes":  184296
+    },
+    {
+        "id":  23,
+        "filename":  "chhath-pooja.jpeg",
+        "url":  "./photos/chhath-pooja.jpeg",
+        "originalName":  "Chhat Pooja.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  900,
+        "height":  1600,
+        "aspect":  0.562,
+        "bytes":  181962
+    },
+    {
+        "id":  24,
+        "filename":  "heart-filter-selfie.jpeg",
+        "url":  "./photos/heart-filter-selfie.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.37.57.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1080,
+        "height":  1920,
+        "aspect":  0.562,
+        "bytes":  163280
+    },
+    {
+        "id":  25,
+        "filename":  "hilltop-wildflowers.jpeg",
+        "url":  "./photos/hilltop-wildflowers.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.54.50.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  963,
+        "height":  1280,
+        "aspect":  0.752,
+        "bytes":  108676
+    },
+    {
+        "id":  26,
+        "filename":  "lakeside-friends-group.jpeg",
+        "url":  "./photos/lakeside-friends-group.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.33.12.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1086,
+        "height":  1448,
+        "aspect":  0.75,
+        "bytes":  184720
+    },
+    {
+        "id":  27,
+        "filename":  "lavasa-rainy-street.jpeg",
+        "url":  "./photos/lavasa-rainy-street.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 20.39.15.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  900,
+        "height":  1600,
+        "aspect":  0.562,
+        "bytes":  228413
+    },
+    {
+        "id":  28,
+        "filename":  "marigold-garland-portrait.jpeg",
+        "url":  "./photos/marigold-garland-portrait.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.54.50 (1).jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1024,
+        "height":  1536,
+        "aspect":  0.667,
+        "bytes":  87635
+    },
+    {
+        "id":  29,
+        "filename":  "monsoon-hills-view.jpeg",
+        "url":  "./photos/monsoon-hills-view.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.31.48.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1078,
+        "height":  600,
+        "aspect":  1.797,
+        "bytes":  100946
+    },
+    {
+        "id":  30,
+        "filename":  "night-bougainvillea.jpeg",
+        "url":  "./photos/night-bougainvillea.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.26.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1020,
+        "height":  1020,
+        "aspect":  1,
+        "bytes":  89661
+    },
+    {
+        "id":  31,
+        "filename":  "night-flower-bouquet.jpeg",
+        "url":  "./photos/night-flower-bouquet.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.32.48.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  900,
+        "height":  1600,
+        "aspect":  0.562,
+        "bytes":  173768
+    },
+    {
+        "id":  32,
+        "filename":  "office-cheek-kiss.jpeg",
+        "url":  "./photos/office-cheek-kiss.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 19.45.31.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1600,
+        "height":  1200,
+        "aspect":  1.333,
+        "bytes":  121221
+    },
+    {
+        "id":  33,
+        "filename":  "office-cozy-selfie.jpeg",
+        "url":  "./photos/office-cozy-selfie.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.28 (1).jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1600,
+        "height":  1200,
+        "aspect":  1.333,
+        "bytes":  95633
+    },
+    {
+        "id":  34,
+        "filename":  "office-kiss.jpeg",
+        "url":  "./photos/office-kiss.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 19.45.31 (1).jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1600,
+        "height":  1200,
+        "aspect":  1.333,
+        "bytes":  113469
+    },
+    {
+        "id":  35,
+        "filename":  "peacock-flower.jpeg",
+        "url":  "./photos/peacock-flower.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.27.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1200,
+        "height":  1600,
+        "aspect":  0.75,
+        "bytes":  194421
+    },
+    {
+        "id":  36,
+        "filename":  "periwinkle-blooms.jpeg",
+        "url":  "./photos/periwinkle-blooms.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.27 (2).jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1200,
+        "height":  1600,
+        "aspect":  0.75,
+        "bytes":  322626
+    },
+    {
+        "id":  37,
+        "filename":  "pink-powderpuff-flower.jpeg",
+        "url":  "./photos/pink-powderpuff-flower.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.29.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1600,
+        "height":  1200,
+        "aspect":  1.333,
+        "bytes":  208164
+    },
+    {
+        "id":  38,
+        "filename":  "road-lift-letterbox.jpeg",
+        "url":  "./photos/road-lift-letterbox.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 19.45.29.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  720,
+        "height":  1600,
+        "aspect":  0.45,
+        "bytes":  83874
+    },
+    {
+        "id":  39,
+        "filename":  "rose-daisy-bouquet.jpeg",
+        "url":  "./photos/rose-daisy-bouquet.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.28.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1200,
+        "height":  1600,
+        "aspect":  0.75,
+        "bytes":  170016
+    },
+    {
+        "id":  40,
+        "filename":  "stone-steps-hug.jpeg",
+        "url":  "./photos/stone-steps-hug.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.27.22.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1200,
+        "height":  1600,
+        "aspect":  0.75,
+        "bytes":  301713
+    },
+    {
+        "id":  41,
+        "filename":  "voucher-free-hug.jpeg",
+        "url":  "./photos/voucher-free-hug.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.10.56.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  440,
+        "height":  232,
+        "aspect":  1.897,
+        "bytes":  15122
+    },
+    {
+        "id":  42,
+        "filename":  "voucher-long-call-night.jpeg",
+        "url":  "./photos/voucher-long-call-night.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 22.10.55.jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  444,
+        "height":  214,
+        "aspect":  2.075,
+        "bytes":  13260
+    },
+    {
+        "id":  43,
+        "filename":  "white-pink-blossom.jpeg",
+        "url":  "./photos/white-pink-blossom.jpeg",
+        "originalName":  "WhatsApp Image 2026-12-29 at 21.57.27 (1).jpeg",
+        "source":  "source-2-desktop-us",
+        "width":  1200,
+        "height":  1600,
+        "aspect":  0.75,
+        "bytes":  128964
     }
 ]
