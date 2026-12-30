@@ -27,6 +27,17 @@
       <div id="vignette" aria-hidden="true"></div>
       <div id="world-fade" aria-hidden="true"></div>
 
+      <!-- Compact, Persistent Romantic Music Control (works across menu, all worlds & mobile!) -->
+      <div id="music-mini-pill" class="music-mini-pill" aria-label="Background Music Controls">
+        <button id="btn-music-play" class="music-mini-btn" type="button" title="Play / Pause Romantic Music" aria-label="Play or pause music">
+          <span id="music-play-icon">&#9654;</span>
+        </button>
+        <button id="btn-music-mute" class="music-mini-btn" type="button" title="Mute / Unmute" aria-label="Mute or unmute music">
+          <span id="music-mute-icon">&#128266;</span>
+        </button>
+        <input id="music-mini-vol" class="music-mini-vol" type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Music volume" />
+      </div>
+
       <!-- Loading Screen -->
       <div id="loading-screen" class="overlay visible">
         <div class="loading-inner">

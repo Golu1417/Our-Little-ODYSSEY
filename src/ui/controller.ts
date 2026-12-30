@@ -1310,12 +1310,44 @@ export class GameApp {
     qs('#btn-hud-gallery').addEventListener('click', () => this.openGalleryModal('grid'));
     qs('#btn-hud-map').addEventListener('click', () => this.openChaptersModal());
     qs('#btn-hud-pause').addEventListener('click', () => this.openModal('modal-pause'));
+
+    const syncMusicMiniUI = () => {
+      const playing = this.audio.isMusicPlaying();
+      const muted = this.audio.isMuted();
+      qs('#music-play-icon').innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+      qs('#music-mute-icon').innerHTML = muted ? '&#128263;' : '&#128266;';
+      qs('#icon-sound-on').classList.toggle('hidden', muted);
+      qs('#icon-sound-off').classList.toggle('hidden', !muted);
+      qs<HTMLInputElement>('#music-mini-vol').value = String(this.save.settings.musicVolume);
+    };
+
+    qs('#btn-music-play').addEventListener('click', () => {
+      this.audio.toggleMusicPlay();
+      syncMusicMiniUI();
+    });
+    qs('#btn-music-mute').addEventListener('click', () => {
+      this.audio.unlock();
+      const muted = this.audio.toggleMute();
+      if (muted) this.narration.stop();
+      syncMusicMiniUI();
+    });
+    qs<HTMLInputElement>('#music-mini-vol').addEventListener('input', (ev) => {
+      const v = Number((ev.target as HTMLInputElement).value);
+      this.save.settings.musicVolume = v;
+      persistSave(this.save);
+      this.audio.setMusicVolume(v);
+      qs<HTMLInputElement>('#opt-music-vol').value = String(v);
+    });
+    // Sync play icon once user clicks Start / Continue
+    qs('#btn-start').addEventListener('click', () => window.setTimeout(syncMusicMiniUI, 80));
+    qs('#btn-continue').addEventListener('click', () => window.setTimeout(syncMusicMiniUI, 80));
+    syncMusicMiniUI();
+
     qs('#btn-hud-sound').addEventListener('click', () => {
       this.audio.unlock();
       const muted = this.audio.toggleMute();
       if (muted) this.narration.stop();
-      qs('#icon-sound-on').classList.toggle('hidden', muted);
-      qs('#icon-sound-off').classList.toggle('hidden', !muted);
+      syncMusicMiniUI();
     });
 
     // Lightbox & Gallery

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'our-little-odyssey-v2';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './logo.png', './favicon.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE_NAME = 'our-little-odyssey-v3';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './logo.png', './favicon.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './audio/our-little-odyssey-theme.wav'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -65,6 +65,9 @@ export class AudioEngine {
   private rainSource: AudioBufferSourceNode | null = null;
   private breezeSource: AudioBufferSourceNode | null = null;
   private waterSource: AudioBufferSourceNode | null = null;
+  private bgAudio: HTMLAudioElement | null = null;
+  private musicPaused = false;
+  private wasPlayingBeforeHide = false;
   private muted = false;
   private currentWorld: WorldId = 'beginning';
   private chordIndex = 0;
@@ -104,15 +107,73 @@ export class AudioEngine {
       this.rainGain.gain.value = 0;
       this.breezeGain.gain.value = 0;
       this.waterGain.gain.value = 0;
+      this.initBgTrack();
       this.applySettings(this.settings);
       this.startNoiseBeds();
       this.startMusicLoop();
       this.startBirdLoop();
       this.unlocked = true;
       this.setWorld(this.currentWorld);
+      this.syncBgTrack();
     } catch {
       // Web Audio unsupported
     }
+  }
+
+  private initBgTrack(): void {
+    if (this.bgAudio) return;
+    const a = new Audio('./audio/our-little-odyssey-theme.wav');
+    a.loop = true;
+    a.preload = 'auto';
+    a.setAttribute('playsinline', '');
+    a.volume = this.computeBgVolume();
+    this.bgAudio = a;
+
+    // Gracefully pause/resume when switching apps or tabs on mobile/desktop
+    document.addEventListener('visibilitychange', () => {
+      if (!this.bgAudio) return;
+      if (document.hidden) {
+        this.wasPlayingBeforeHide = !this.bgAudio.paused;
+        this.bgAudio.pause();
+      } else if (this.wasPlayingBeforeHide && !this.musicPaused && !this.muted && this.settings.musicEnabled) {
+        void this.bgAudio.play().catch(() => {});
+      }
+    });
+  }
+
+  private computeBgVolume(): number {
+    if (this.muted || !this.settings.musicEnabled) return 0;
+    return Math.max(0, Math.min(1, this.settings.masterVolume * this.settings.musicVolume * 0.92));
+  }
+
+  private syncBgTrack(): void {
+    if (!this.bgAudio) return;
+    this.bgAudio.volume = this.computeBgVolume();
+    if (this.musicPaused || this.muted || !this.settings.musicEnabled) {
+      this.bgAudio.pause();
+    } else if (this.unlocked && this.bgAudio.paused) {
+      void this.bgAudio.play().catch(() => {});
+    }
+  }
+
+  public toggleMusicPlay(): boolean {
+    this.unlock();
+    this.musicPaused = !this.musicPaused;
+    if (!this.musicPaused) {
+      this.muted = false;
+      this.settings.musicEnabled = true;
+    }
+    this.syncBgTrack();
+    return !this.musicPaused;
+  }
+
+  public isMusicPlaying(): boolean {
+    return !this.musicPaused && !this.muted && this.settings.musicEnabled;
+  }
+
+  public setMusicVolume(v: number): void {
+    this.settings.musicVolume = Math.max(0, Math.min(1, v));
+    this.applySettings(this.settings);
   }
 
   public applySettings(settings: GameSettings): void {
@@ -120,8 +181,9 @@ export class AudioEngine {
     if (!this.ctx || !this.masterGain || !this.musicGain || !this.sfxGain) return;
     const now = this.ctx.currentTime;
     this.masterGain.gain.setTargetAtTime(this.muted ? 0 : settings.masterVolume, now, 0.08);
-    this.musicGain.gain.setTargetAtTime(settings.musicEnabled ? settings.musicVolume * 0.48 : 0, now, 0.12);
+    this.musicGain.gain.setTargetAtTime(settings.musicEnabled && !this.bgAudio ? settings.musicVolume * 0.48 : 0, now, 0.12);
     this.sfxGain.gain.setTargetAtTime(settings.sfxEnabled ? settings.sfxVolume * 0.85 : 0, now, 0.08);
+    this.syncBgTrack();
   }
 
   public toggleMute(): boolean {
@@ -249,7 +311,9 @@ export class AudioEngine {
 
   private startMusicLoop(): void {
     const tick = () => {
+      // Only run procedural synth fallback if external romantic theme audio isn't loaded
       if (
+        !this.bgAudio &&
         this.ctx &&
         this.musicGain &&
         this.ctx.state === 'running' &&
@@ -419,6 +483,7 @@ export class AudioEngine {
     if (this.musicTimer) clearTimeout(this.musicTimer);
     if (this.birdTimer) clearTimeout(this.birdTimer);
     try {
+      this.bgAudio?.pause();
       this.rainSource?.stop();
       this.breezeSource?.stop();
       this.waterSource?.stop();

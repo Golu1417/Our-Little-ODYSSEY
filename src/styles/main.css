@@ -2176,3 +2176,62 @@ html, body, #app {
     border-radius: 14px;
   }
 }
+
+/* ====== Compact Persistent Romantic Music Control Pill ====== */
+.music-mini-pill {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 99px;
+  background: rgba(20, 14, 28, 0.72);
+  border: 1px solid rgba(245, 212, 173, 0.28);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+body.cinematic .music-mini-pill {
+  opacity: 0.55;
+}
+.music-mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 212, 173, 0.22);
+  background: rgba(255, 240, 232, 0.08);
+  color: var(--peach);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.music-mini-btn:hover {
+  background: rgba(245, 212, 173, 0.24);
+  transform: scale(1.06);
+}
+.music-mini-vol {
+  width: 64px;
+  accent-color: var(--peach);
+  cursor: pointer;
+}
+/* Lift the Naina quick-action bar cleanly above the compact music pill during gameplay */
+.naina-bar {
+  bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px));
+}
+@media (max-width: 640px) {
+  .music-mini-pill {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: max(12px, env(safe-area-inset-right));
+    padding: 5px 8px 5px 6px;
+  }
+  .music-mini-vol {
+    width: 48px;
+  }
+  .naina-bar {
+    bottom: max(56px, calc(env(safe-area-inset-bottom) + 48px));
+  }
+}
