@@ -122,7 +122,7 @@ export class AudioEngine {
 
   private initBgTrack(): void {
     if (this.bgAudio) return;
-    const a = new Audio('./audio/ranjha.mp3');
+    const a = new Audio('./audio/dilhaara.mp3');
     a.loop = true;
     a.preload = 'auto';
     a.setAttribute('playsinline', '');
